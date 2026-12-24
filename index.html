@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Dubai Salon & Clinic Booking System — Mujaphphar Ali Mu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#080b11;--bg2:#0d1119;--panel:#121826;--panel2:#182033;
+    --ink:#f3f5fa;--muted:#a9b3c6;--faint:#707b92;--line:#222b40;
+    --lime:#c9f16f;--lime-ink:#1b2806;--amber:#ffb454;--sky:#6fc3ff;
+    --rose:#ff7a93;--violet:#b79cff;--teal:#5ee0c0;--radius:20px;
+    --grad:linear-gradient(92deg,var(--lime),var(--teal) 55%,var(--sky));
+  }
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+.text-input,.select-input{min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);line-height:1.65;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(900px 480px at 85% -120px,rgba(201,241,111,.09),transparent 65%),
+               radial-gradient(800px 460px at -160px 22%,rgba(111,195,255,.07),transparent 65%),var(--bg);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:var(--lime);color:var(--lime-ink)}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Sora",sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:60;background:rgba(8,11,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(201,241,111,0)}100%{box-shadow:0 0 0 0 rgba(201,241,111,0)}}
+h1{font-size:clamp(2.7rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin:24px 0 14px;font-weight:800}
+.role{font-size:clamp(1.1rem,2.6vw,1.42rem);font-weight:800;margin:0 0 16px;min-height:1.5em}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.98rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#d8ff8a}
+.btn-sm{min-height:48px;padding:11px 20px}
+section{padding:68px 0}
+section+section{border-top:1px solid var(--line)}
+.service{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:25px;transition:border-color .2s ease,transform .2s ease}
+.service:hover{border-color:#33415f;transform:translateY(-3px)}
+.service h3{margin:0 0 7px;font-size:1.18rem;letter-spacing:-.02em}
+.service p{margin:0;color:var(--muted);font-size:.96rem}
+/* projects */
+  .project{border:1px solid var(--line);border-radius:24px;background:linear-gradient(170deg,var(--bg2),#0a0e16);padding:32px;margin-bottom:26px}
+.project-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.proj-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;width:47px;height:47px;flex:none;display:grid;place-items:center;border-radius:14px}
+.project h3{margin:2px 0 6px;font-size:1.56rem;letter-spacing:-.025em;line-height:1.15}
+.project .desc{color:var(--muted);margin:0;max-width:42rem}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.73rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.learned{margin-top:18px;color:var(--muted);font-size:.95rem}
+.learned b{color:var(--ink)}
+.learned code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--lime)}
+.field-label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px}
+.text-input,.select-input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 15px;font-size:1rem;color-scheme:dark}
+.text-input::placeholder{color:var(--faint)}
+.text-input:focus,.select-input:focus{outline:3px solid rgba(111,195,255,.4);outline-offset:1px;border-color:var(--sky)}
+.hint{color:var(--faint);font-size:.87rem;margin:12px 0 0}
+.error{color:var(--rose);font-weight:700;font-size:.93rem;margin:12px 0 0;min-height:1.2em}
+.success-box{border:1px solid rgba(201,241,111,.45);background:rgba(201,241,111,.08);border-radius:16px;padding:20px;margin-top:20px}
+.success-box h4{margin:0 0 6px;font-family:"Sora",sans-serif;font-size:1.12rem;color:var(--lime)}
+.success-box p{margin:3px 0;color:var(--muted)}
+.success-box .ref{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:600}
+/* booking */
+  .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slot-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.slot{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:800;min-height:44px;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+.slot:hover:not(:disabled){border-color:var(--lime)}
+.slot.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.slot:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.bk-list{list-style:none;margin:14px 0 0;padding:0}
+.bk-list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 4px;border-bottom:1px solid var(--line)}
+.bk-list .what{flex:1;min-width:190px}
+.bk-list .what b{display:block}
+.bk-list .what span{color:var(--faint);font-size:.86rem}
+.del-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;min-height:36px;padding:6px 12px;font-weight:800;font-size:.84rem}
+.del-btn:hover{color:var(--rose);border-color:var(--rose)}
+.sub-title{font-family:"Sora",sans-serif;font-weight:700;margin:26px 0 4px;font-size:1.05rem}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:760px){
+section{padding:50px 0}
+.project{padding:24px 18px}
+.demo{padding:20px 16px}
+.tags{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+  <section>
+    <div class="wrap">
+      <article class="project">
+        <div class="project-top">
+          <div class="proj-num" style="background:rgba(111,195,255,.14);color:var(--sky)">01</div>
+          <div>
+            <h3>Dubai Salon Booking System</h3>
+            <p class="desc">A complete appointment flow for a salon or clinic: pick a service and stylist, choose a date and an available time slot, add your details, and get a confirmation with a booking reference.</p>
+          </div>
+          <div class="tags"><span class="tag">Forms &amp; validation</span><span class="tag">State</span><span class="tag">CRUD</span></div>
+        </div>
+        <div class="demo">
+          <div class="bk-grid">
+            <div>
+              <label class="field-label" for="bk-service">Service</label>
+              <select class="select-input" id="bk-service">
+                <option value="Haircut &amp; styling|45|80">Haircut &amp; styling — 45 min · AED 80</option>
+                <option value="Beard trim &amp; shave|30|50">Beard trim &amp; shave — 30 min · AED 50</option>
+                <option value="Hair colour|90|220">Hair colour — 90 min · AED 220</option>
+                <option value="Facial treatment|60|180">Facial treatment — 60 min · AED 180</option>
+                <option value="Manicure &amp; pedicure|60|140">Manicure &amp; pedicure — 60 min · AED 140</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="bk-staff">Stylist</label>
+              <select class="select-input" id="bk-staff">
+                <option>Any available</option><option>Sara</option><option>Omar</option><option>Priya</option><option>Karim</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="bk-date">Date</label>
+              <input class="text-input" id="bk-date" type="date">
+            </div>
+            <div>
+              <label class="field-label" for="bk-name">Your name</label>
+              <input class="text-input" id="bk-name" type="text" placeholder="e.g. Ahmed Khan" autocomplete="name">
+            </div>
+            <div>
+              <label class="field-label" for="bk-phone">Mobile number</label>
+              <input class="text-input" id="bk-phone" type="tel" placeholder="05x xxx xxxx" autocomplete="tel">
+            </div>
+            <div style="align-self:end">
+              <button class="btn btn-lime btn-sm" id="bk-submit" type="button" style="width:100%">Confirm booking</button>
+            </div>
+          </div>
+          <p class="sub-title">Available time slots</p>
+          <div class="slot-grid" id="bk-slots" role="group" aria-label="Time slots"></div>
+          <p class="error" id="bk-error" role="alert"></p>
+          <div id="bk-confirm"></div>
+          <p class="sub-title">Your bookings</p>
+          <div id="bk-list-wrap"><p class="hint" style="margin:0">No bookings yet — your confirmed appointments will appear here. Bookings stay in this tab for the demo.</p></div>
+        </div>
+        <p class="learned"><b>What this demonstrates:</b> multi-field forms with real validation (name, UAE-style mobile, future date, chosen slot), availability logic that marks taken slots per stylist and day, generated reference codes, and a bookings list you can cancel from — the core of any salon, clinic or service-business system.</p>
+      </article>
+    </div>
+  </section>
+<script>
+function esc(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML;}
+function money(v){return 'AED '+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+/* ================================================================
+   1) BOOKING SYSTEM
+   Availability is deterministic: a simple hash of date+staff+slot
+   decides which slots are already taken, so it behaves like a
+   real system without a server. Bookings live in one array.
+   ================================================================ */
+(function(){
+  var serviceEl=document.getElementById('bk-service');
+  var staffEl=document.getElementById('bk-staff');
+  var dateEl=document.getElementById('bk-date');
+  var nameEl=document.getElementById('bk-name');
+  var phoneEl=document.getElementById('bk-phone');
+  var slotsEl=document.getElementById('bk-slots');
+  var errorEl=document.getElementById('bk-error');
+  var confirmEl=document.getElementById('bk-confirm');
+  var listWrap=document.getElementById('bk-list-wrap');
+  var bookings=[],chosenSlot='';
+
+  var today=new Date();
+  var iso=today.toISOString().slice(0,10);
+  dateEl.min=iso;dateEl.value=iso;
+
+  var SLOT_TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+  function isTaken(date,staff,slot){
+    // already booked in this session?
+    for(var i=0;i<bookings.length;i++){
+      if(bookings[i].date===date&&bookings[i].slot===slot&&
+         (bookings[i].staff===staff||staff==='Any available'||bookings[i].staff==='Any available'))return true;
+    }
+    // pretend-existing appointments: hash the combination
+    var s=date+staff+slot,h=0;
+    for(var j=0;j<s.length;j++)h=(h*31+s.charCodeAt(j))%997;
+    return h%4===0; // roughly a quarter of slots taken
+  }
+  function renderSlots(){
+    chosenSlot='';
+    slotsEl.innerHTML=SLOT_TIMES.map(function(slot){
+      var taken=isTaken(dateEl.value,staffEl.value,slot);
+      return '<button type="button" class="slot" data-slot="'+slot+'"'+(taken?' disabled':'')+'>'+slot+'</button>';
+    }).join('');
+    slotsEl.querySelectorAll('.slot:not(:disabled)').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        slotsEl.querySelectorAll('.slot').forEach(function(b){b.classList.remove('on');});
+        btn.classList.add('on');chosenSlot=btn.getAttribute('data-slot');errorEl.textContent='';
+      });
+    });
+  }
+  function renderBookings(){
+    if(!bookings.length){
+      listWrap.innerHTML='<p class="hint" style="margin:0">No bookings yet — your confirmed appointments will appear here. Bookings stay in this tab for the demo.</p>';
+      return;
+    }
+    listWrap.innerHTML='<ul class="bk-list">'+bookings.map(function(b,i){
+      return '<li><span class="what"><b>'+esc(b.service)+' with '+esc(b.staff)+'</b>'+
+        '<span>'+esc(b.dateLabel)+' at '+esc(b.slot)+' · '+esc(b.name)+' · ref <span class="ref">'+esc(b.ref)+'</span></span></span>'+
+        '<b>'+money(b.price)+'</b>'+
+        '<button type="button" class="del-btn" data-cancel="'+i+'">Cancel</button></li>';
+    }).join('')+'</ul>';
+    listWrap.querySelectorAll('[data-cancel]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        bookings.splice(parseInt(btn.getAttribute('data-cancel'),10),1);
+        confirmEl.innerHTML='';renderBookings();renderSlots();
+      });
+    });
+  }
+  [dateEl,staffEl].forEach(function(el){el.addEventListener('change',renderSlots);});
+
+  document.getElementById('bk-submit').addEventListener('click',function(){
+    var parts=serviceEl.value.split('|');
+    var service=parts[0],duration=parts[1],price=parseFloat(parts[2]);
+    var name=nameEl.value.trim(),phone=phoneEl.value.replace(/[\s-]/g,'');
+    if(!dateEl.value||dateEl.value<iso){errorEl.textContent='Please choose a date from today onwards.';dateEl.focus();return;}
+    if(!chosenSlot){errorEl.textContent='Please pick an available time slot.';return;}
+    if(name.length<2){errorEl.textContent='Please enter your name.';nameEl.focus();return;}
+    if(!/^(\+971|0)5\d{8}$/.test(phone)){errorEl.textContent='Please enter a valid UAE mobile, e.g. 050 123 4567.';phoneEl.focus();return;}
+    errorEl.textContent='';
+    var ref='BK-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var dateLabel=new Date(dateEl.value+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    var booking={service:service,duration:duration,price:price,staff:staffEl.value,
+                 date:dateEl.value,dateLabel:dateLabel,slot:chosenSlot,name:name,ref:ref};
+    bookings.push(booking);
+    confirmEl.innerHTML='<div class="success-box"><h4>Booking confirmed, '+esc(name.split(' ')[0])+'!</h4>'+
+      '<p>'+esc(service)+' ('+esc(duration)+' min) with '+esc(staffEl.value)+'</p>'+
+      '<p>'+esc(dateLabel)+' at '+esc(chosenSlot)+' · '+money(price)+' payable at the salon</p>'+
+      '<p>Booking reference: <span class="ref">'+esc(ref)+'</span></p></div>';
+    renderBookings();renderSlots();
+  });
+  renderSlots();
+})();
+</script>
+</body>
+</html>
